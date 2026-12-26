@@ -1,0 +1,10 @@
+name = "worstlists"
+defaultTargets = ["WorstLists"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "WorstLists"
+globs = ["WorstLists.+"]
