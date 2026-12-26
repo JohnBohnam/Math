@@ -12,7 +12,7 @@ $$a(B)=\sum_{T}(-1)^{|T|},\qquad y_B=1-\frac{1}{q}\Bigl|\bigcap_{v\in B}L(v)\Big
 
 where $T$ runs over the sets of edges inside $B$ that connect all of $B$. We call $y_B$ the damage of $B$. For equal lists every damage is 0. For $W\subseteq V$ and $0\le t\le1$ let
 
-$$Z_t(W)=\sum_{\{B_1,\dots,B_r\}}\ \prod_{i=1}^r a(B_i)\,q^{1-|B_i|}\,(1-t\,y_{B_i}),$$
+$$Z_t(W)=\sum_{\lbrace B_1,\dots,B_r\rbrace }\ \prod_{i=1}^r a(B_i) q^{1-|B_i|} (1-t y_{B_i}),$$
 
 over all families of disjoint subsets of $W$ with at least two elements each. The empty family contributes 1.
 
@@ -24,7 +24,7 @@ over all families of disjoint subsets of $W$ with at least two elements each. Th
 
 **Lemma 2.** If $\tau$ is a tree that spans $B$, then $y_B\le\sum_{e\in\tau}y_e$.
 
-*Proof.* Build $\tau$ edge by edge. If $U$ is the current vertex set and the next edge is $e=vw$ with $v\in U$, then $\bigcap_{u\in U}L(u)$ and $L(v)\cap L(w)$ are both subsets of $L(v)$, which has $q$ elements. So their intersection has at least $q(1-y_U)+q(1-y_e)-q$ elements, that is, $y_{U\cup\{w\}}\le y_U+y_e$. ∎
+*Proof.* Build $\tau$ edge by edge. If $U$ is the current vertex set and the next edge is $e=vw$ with $v\in U$, then $\bigcap_{u\in U}L(u)$ and $L(v)\cap L(w)$ are both subsets of $L(v)$, which has $q$ elements. So their intersection has at least $q(1-y_U)+q(1-y_e)-q$ elements, that is, $y_{U\cup\lbrace w\rbrace }\le y_U+y_e$. ∎
 
 **Lemma 3.** $|a(B)|$ is at most the number of trees in $G$ that span $B$.
 
@@ -41,23 +41,23 @@ Put $b=1.7$ and $z=b/q$. For a tree $\tau$ in $G$, $|\tau|$ is its number of edg
 
 *Proof.* Let $f=\sqrt2$. Since $q\ge7\Delta$,
 
-$$(1+zf)^\Delta\le e^{\Delta zf}\le e^{1.7\sqrt2/7}<1.4099<f.$$
+$$(1+zf)^\Delta\le e^{\Delta zf}\le e^{1.7\sqrt2/7}\lt 1.4099\lt f.$$
 
 Let $A_h$ be the largest value, over all vertices $w$ and edges $e'$ at $w$, of the sum of $z^{|\tau|}$ over trees $\tau$ that contain $w$, avoid $e'$ and reach distance at most $h$ from $w$ inside $\tau$. The one-vertex tree is included. Such a tree is determined by its branches at $w$, so $A_0=1$ and $A_h\le(1+zA_{h-1})^{\Delta-1}$. By induction $A_h\le f$.
 
-(A) With the one-vertex tree included, the sum is at most $(1+zf)^\Delta<1.4099$, and $0.4099<1-1/1.7=0.4117\ldots$
+(A) With the one-vertex tree included, the sum is at most $(1+zf)^\Delta\lt 1.4099$, and $0.4099\lt 1-1/1.7=0.4117\ldots$
 
 (B) Removing $e$ leaves one tree at each end of $e$, both avoiding $e$. So the sum including $\tau=e$ is at most $f^2=2$. Subtract the term 1 for $\tau=e$. ∎
 
 ## 4. Removing a vertex
 
-**Lemma 5.** For $v\in W\subseteq V$ and $0\le t\le1$ we have $Z_t(W)\ge\frac1b Z_t(W\setminus v)>0$.
+**Lemma 5.** For $v\in W\subseteq V$ and $0\le t\le1$ we have $Z_t(W)\ge\frac1b Z_t(W\setminus v)\gt 0$.
 
 *Proof.* Induction on $|W|$, with $Z_t(\emptyset)=1$. Split the families by the block that contains $v$:
 
-$$Z_t(W)=Z_t(W\setminus v)+\sum_{v\in B\subseteq W,\ |B|\ge2}a(B)\,q^{1-|B|}(1-t\,y_B)\,Z_t(W\setminus B).$$
+$$Z_t(W)=Z_t(W\setminus v)+\sum_{v\in B\subseteq W,\ |B|\ge2}a(B) q^{1-|B|}(1-t y_B) Z_t(W\setminus B).$$
 
-By induction, removing the other $|B|-1$ vertices of $B$ from $W\setminus v$ one at a time gives $Z_t(W\setminus B)\le b^{|B|-1}Z_t(W\setminus v)$. With Lemma 3, the absolute value of the sum is at most $Z_t(W\setminus v)$ times the sum of $(b/q)^{|\tau|}$ over trees $\tau$ that contain $v$ and have at least one edge. By (A) this is at most $(1-1/b)\,Z_t(W\setminus v)$. ∎
+By induction, removing the other $|B|-1$ vertices of $B$ from $W\setminus v$ one at a time gives $Z_t(W\setminus B)\le b^{|B|-1}Z_t(W\setminus v)$. With Lemma 3, the absolute value of the sum is at most $Z_t(W\setminus v)$ times the sum of $(b/q)^{|\tau|}$ over trees $\tau$ that contain $v$ and have at least one edge. By (A) this is at most $(1-1/b) Z_t(W\setminus v)$. ∎
 
 ## 5. The count does not drop
 
@@ -65,12 +65,12 @@ By induction, removing the other $|B|-1$ vertices of $B$ from $W\setminus v$ one
 
 *Proof.* Differentiating the block sum gives
 
-$$\frac{d}{dt}Z_t(V)=-\sum_{|B|\ge2}a(B)\,q^{1-|B|}\,y_B\,Z_t(V\setminus B).$$
+$$\frac{d}{dt}Z_t(V)=-\sum_{|B|\ge2}a(B) q^{1-|B|} y_B Z_t(V\setminus B).$$
 
 An edge $e$ is a block with $a=-1$, so it contributes the gain $\frac{y_e}{q}Z_t(V\setminus e)\ge0$.
 
-Now let $|B|\ge3$. Lemmas 3 and 2 give $|a(B)|\,y_B\le\sum_\tau\sum_{e\in\tau}y_e$, over the trees $\tau$ that span $B$. For $e$ inside $B$, Lemma 5 gives $Z_t(V\setminus B)\le b^{|B|-2}Z_t(V\setminus e)$. Since $|\tau|=|B|-1$, we have $q^{1-|B|}b^{|B|-2}=\frac1q(b/q)^{|\tau|-1}$. Collecting the terms by edge,
+Now let $|B|\ge3$. Lemmas 3 and 2 give $|a(B)| y_B\le\sum_\tau\sum_{e\in\tau}y_e$, over the trees $\tau$ that span $B$. For $e$ inside $B$, Lemma 5 gives $Z_t(V\setminus B)\le b^{|B|-2}Z_t(V\setminus e)$. Since $|\tau|=|B|-1$, we have $q^{1-|B|}b^{|B|-2}=\frac1q(b/q)^{|\tau|-1}$. Collecting the terms by edge,
 
-$$\frac{d}{dt}Z_t(V)\ \ge\ \sum_{e\in E}\frac{y_e}{q}\,Z_t(V\setminus e)\Bigl(1-\sum_{\tau\ni e,\ |\tau|\ge2}(b/q)^{|\tau|-1}\Bigr)\ \ge\ 0$$
+$$\frac{d}{dt}Z_t(V)\ \ge\ \sum_{e\in E}\frac{y_e}{q} Z_t(V\setminus e)\Bigl(1-\sum_{\tau\ni e,\ |\tau|\ge2}(b/q)^{|\tau|-1}\Bigr)\ \ge\ 0$$
 
 by (B). So $Z_1(V)\ge Z_0(V)$, and Lemma 1 finishes the proof. ∎

@@ -4,7 +4,7 @@
 
 In the usual notation, the list colour function equals the chromatic polynomial: $P_\ell(G,q)=P(G,q)$ for every integer $q\ge 7\Delta(G)$.
 
-The best earlier bound we know of is $q\ge 23.41\,\Delta$ for $\Delta\ge 3$, by [Zhang and Dong (September 2026)](https://arxiv.org/abs/2609.08540). Their theorem also gives a lower bound on the surplus when the lists differ; ours does not. Our literature search was short, so please open an issue if you know a better bound.
+The best earlier bound we know of is $q\ge 23.41\Delta$ for $\Delta\ge 3$, by [Zhang and Dong (September 2026)](https://arxiv.org/abs/2609.08540). Their theorem also gives a lower bound on the surplus when the lists differ; ours does not. Our literature search was short, so please open an issue if you know a better bound.
 
 - [PROOF.md](PROOF.md): the proof, about two pages.
 - [WorstLists/Statement.lean](WorstLists/Statement.lean): the formal statement.
