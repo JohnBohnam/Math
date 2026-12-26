@@ -21,6 +21,3 @@ lake build
 
 The build prints the axioms used: `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`. The formal proof follows PROOF.md, except that it defines the coefficients $a(B)$ by exploring vertices one at a time and counts trees by induction on edges.
 
-## How this was made
-
-The proof was found, written and formalized by Anthropic's Claude Opus 5.6 on 26 December 2026, as part of a project on when equal lists are the worst. A person posed the general question; the bound and the proof came from the model. Lean has checked the formal proof. **No human mathematical review of the written proof is claimed.**
